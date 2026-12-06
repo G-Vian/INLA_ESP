@@ -85,22 +85,16 @@ The orchestrator runs the modules in order. On a first run it loads the cache,
 builds the feature matrix, fits the model, runs the rolling-origin validation
 and writes figures to `figures/`.
 
-> **Note on run time.** The rolling-origin validation (`24_rolling_origin.R`)
-> refits the model once per monthly origin (~140 fits). It is the slow step.
-> It checkpoints each origin to `data/rolling_checkpoints/`, so an interrupted
-> run resumes where it stopped. To reproduce only the main model and the DLNM
-> surfaces, comment out the `24_` and `25_` lines in `R/main.R`.
+> **Note on run time.** The rolling-origin validation 
+> refits the model once per monthly origin (~140 fits) !! 
 
 ## Validation design
 
 Predictive performance is assessed with a **leakage-free rolling-origin**
-scheme (module `24`): for each target month *t* the model is refitted using only
+scheme  for each target month *t* the model is refitted using only
 months up to *t − 1* and predicts month *t*. The autoregressive predictors for
 month *t* are months *t − 1* and *t − 2*, both inside the training window, so no
-information outside the training window enters any prediction. Module `25`
-turns each origin's fitted values into genuine out-of-sample **posterior
-predictive intervals** (Monte Carlo over the negative-binomial likelihood) and
-reports the mean absolute error relative to the mean observed count.
+information outside the training window enters any prediction. 
 
 ## Model summary
 
